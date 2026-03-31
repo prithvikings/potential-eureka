@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 const Bookmark = () => {
   return (
     <View>
-      <Text>Bookmark</Text>
+      <Text className="text-xl">Bookmark</Text>
     </View>
   );
 };

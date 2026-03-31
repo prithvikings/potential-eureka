@@ -1,14 +1,13 @@
-import { Tabs } from "expo-router";
+import Loader from "@/components/Loader";
+import { Redirect, Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Image, Text, View } from "react-native";
-
 import { icons } from "../../constants";
-// import { Loader } from "../../components";
-// import { useGlobalContext } from "../../context/GlobalProvider";
-
+import { useGlobalContext } from "../../context/GlobalProvider";
 const TabIcon = ({ icon, color, name, focused }: any) => {
   return (
-    <View className="flex items-center justify-center gap-2">
+    // Added a slight width expansion to the container to give the text room
+    <View className="flex items-center justify-center gap-2 w-16">
       <Image
         source={icon}
         resizeMode="contain"
@@ -18,6 +17,7 @@ const TabIcon = ({ icon, color, name, focused }: any) => {
       <Text
         className={`${focused ? "font-psemibold" : "font-pregular"} text-xs`}
         style={{ color: color }}
+        numberOfLines={1}
       >
         {name}
       </Text>
@@ -26,9 +26,9 @@ const TabIcon = ({ icon, color, name, focused }: any) => {
 };
 
 const TabLayout = () => {
-  // const { loading, isLogged } = useGlobalContext();
+  const { loading, isLogged } = useGlobalContext();
 
-  // if (!loading && !isLogged) return <Redirect href="/sign-in" />;
+  if (!loading && !isLogged) return <Redirect href="/sign-in" />;
 
   return (
     <>
@@ -41,7 +41,7 @@ const TabLayout = () => {
             backgroundColor: "#161622",
             borderTopWidth: 1,
             borderTopColor: "#232533",
-            height: 84,
+            height: 95,
           },
         }}
       >
@@ -108,7 +108,7 @@ const TabLayout = () => {
         />
       </Tabs>
 
-      {/* <Loader isLoading={loading} /> */}
+      <Loader isLoading={loading} />
       <StatusBar backgroundColor="#161622" style="light" />
     </>
   );
